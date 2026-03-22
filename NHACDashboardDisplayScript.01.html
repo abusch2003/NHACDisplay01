@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px '.SF NS'}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px '.SF NS'; min-height: 16.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta http-equiv="refresh" content="300"&gt; &lt;!-- Refresh every 5 min --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body { margin: 0; background: black; }</p>
+<p class="p2"><br></p>
+<p class="p1">.container {</p>
+<p class="p1">  display: grid;</p>
+<p class="p1">  grid-template-rows: 25% 50% 25%;</p>
+<p class="p1">  height: 100vh;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.zone { overflow: hidden; }</p>
+<p class="p2"><br></p>
+<p class="p1">.zone iframe {</p>
+<p class="p1">  width: 100%;</p>
+<p class="p1">  height: 100%;</p>
+<p class="p1">  border: none;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Cropping */</p>
+<p class="p1">.top iframe {</p>
+<p class="p1">  transform: scale(1.2);</p>
+<p class="p1">  transform-origin: top;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.bottom iframe {</p>
+<p class="p1">  transform: scale(1.2);</p>
+<p class="p1">  transform-origin: bottom;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.middle {</p>
+<p class="p1">  display: grid;</p>
+<p class="p1">  grid-template-columns: 1fr 1fr;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.middle img {</p>
+<p class="p1">  width: 100%;</p>
+<p class="p1">  height: 100%;</p>
+<p class="p1">  object-fit: cover;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">  &lt;!-- TOP WEBSITE --&gt;</p>
+<p class="p1">  &lt;div class="zone top"&gt;</p>
+<p class="p1">    &lt;iframe src="https://www.nhac.ca"&gt;&lt;/iframe&gt;</p>
+<p class="p1">  &lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">  &lt;!-- MIDDLE SLIDESHOWS --&gt;</p>
+<p class="p1">  &lt;div class="middle"&gt;</p>
+<p class="p1">    &lt;img id="slide1"&gt;</p>
+<p class="p1">    &lt;img id="slide2"&gt;</p>
+<p class="p1">  &lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">  &lt;!-- BOTTOM WEBSITE --&gt;</p>
+<p class="p1">  &lt;div class="zone bottom"&gt;</p>
+<p class="p1">    &lt;iframe src="https://www.rafflebox.ca/raffle/native-hockey-alberta-council"&gt;&lt;/iframe&gt;</p>
+<p class="p1">  &lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// SLIDESHOW 1 (LEFT)</p>
+<p class="p1">const slides1 = [</p>
+<p class="p1">  "images/slide1-1.jpg",</p>
+<p class="p1">  "images/slide1-2.jpg"</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">// SLIDESHOW 2 (RIGHT)</p>
+<p class="p1">const slides2 = [</p>
+<p class="p1">  "images/slide2-1.jpg",</p>
+<p class="p1">  "images/slide2-2.jpg"</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">let i = 0;</p>
+<p class="p1">let j = 0;</p>
+<p class="p2"><br></p>
+<p class="p1">function changeSlide1() {</p>
+<p class="p1">  document.getElementById("slide1").src = slides1[i];</p>
+<p class="p1">  i = (i + 1) % slides1.length;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function changeSlide2() {</p>
+<p class="p1">  document.getElementById("slide2").src = slides2[j];</p>
+<p class="p1">  j = (j + 1) % slides2.length;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">setInterval(changeSlide1, 4000);</p>
+<p class="p1">setInterval(changeSlide2, 6000);</p>
+<p class="p2"><br></p>
+<p class="p1">changeSlide1();</p>
+<p class="p1">changeSlide2();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
